@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Pre-push hook to prevent accidental pushes to remote (for local safety).
+# By default this hook blocks all pushes. To allow a push, set the
+# environment variable ALLOW_GIT_PUSH=1 for that command (see README_GIT_HOOKS.md).
+
+echo "\n=== PRE-PUSH HOOK: Pushes are blocked by default for this repository ===\n"
+
+if [ "${ALLOW_GIT_PUSH}" = "1" ]; then
+  echo "ALLOW_GIT_PUSH=1 detected — allowing push to continue."
+  exit 0
+fi
+
+echo "To allow a single push, run:"
+echo "  ALLOW_GIT_PUSH=1 git push <remote> <branch>"
+echo "Or temporarily disable this by unsetting core.hooksPath or editing .githooks/pre-push."
+
+echo "\nPush blocked. If you really want to push, re-run with ALLOW_GIT_PUSH=1."
+exit 1
